@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-08-09 19:53+0200\n"
+"POT-Creation-Date: 2026-09-21 20:04+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,8 +22,10 @@ msgstr ""
 msgid "User"
 msgstr ""
 
-#: admin.py:23 models.py:79 templates/prescription/prescription_detail.html:41
-#: templates/prescription/prescription_list.html:53
+#: admin.py:23 models.py:92 templates/prescription/prescription_detail.html:38
+#: templates/prescription/prescription_detail.html:40
+#: templates/prescription/prescription_list.html:49
+#: templates/prescription/prescription_list.html:62
 #: templates/prescription/prescription_list_print.html:32
 msgid "Medicament"
 msgstr "Medikament"
@@ -32,57 +34,62 @@ msgstr "Medikament"
 msgid "Dosage"
 msgstr "Dosis"
 
-#: admin.py:28 templates/prescription/prescription_detail.html:108
+#: admin.py:28 templates/prescription/prescription_detail.html:100
 msgid "Valid"
 msgstr "Gültigkeit"
 
-#: apps.py:8 models.py:35 templates/prescription/prescription_detail.html:61
+#: apps.py:8 models.py:36 templates/prescription/prescription_detail.html:34
+#: templates/prescription/prescription_detail.html:62
 #: templates/prescription/prescription_form.html:11
 msgid "Prescription"
 msgstr "Verordnung"
 
-#: forms.py:48
+#: forms.py:48 tests.py:130
 msgid "No values entered."
 msgstr "Keine Werte angegeben"
 
-#: models.py:36 templates/prescription/prescription_list.html:35
+#: models.py:37 templates/prescription/prescription_list.html:32
 #: templates/prescription/prescription_list_print.html:14
 msgid "Prescriptions"
 msgstr "Verordnungen"
 
-#: models.py:83 templates/prescription/prescription_detail.html:66
-#: templates/prescription/prescription_list.html:54
+#: models.py:96 templates/prescription/prescription_detail.html:65
+#: templates/prescription/prescription_list.html:50
+#: templates/prescription/prescription_list.html:69
 #: templates/prescription/prescription_list_print.html:33
 msgid "Morning"
 msgstr "Morgen"
 
-#: models.py:87 templates/prescription/prescription_detail.html:75
-#: templates/prescription/prescription_list.html:55
+#: models.py:100 templates/prescription/prescription_detail.html:72
+#: templates/prescription/prescription_list.html:51
+#: templates/prescription/prescription_list.html:75
 #: templates/prescription/prescription_list_print.html:34
 msgid "Noon"
 msgstr "Mittag"
 
-#: models.py:91 templates/prescription/prescription_detail.html:84
-#: templates/prescription/prescription_list.html:56
+#: models.py:104 templates/prescription/prescription_detail.html:79
+#: templates/prescription/prescription_list.html:52
+#: templates/prescription/prescription_list.html:81
 #: templates/prescription/prescription_list_print.html:35
 msgid "Evening"
 msgstr "Abend"
 
-#: models.py:95 templates/prescription/prescription_detail.html:93
-#: templates/prescription/prescription_list.html:57
+#: models.py:108 templates/prescription/prescription_detail.html:86
+#: templates/prescription/prescription_list.html:53
+#: templates/prescription/prescription_list.html:87
 #: templates/prescription/prescription_list_print.html:36
 msgid "Night"
 msgstr "Nacht"
 
-#: models.py:100
+#: models.py:113
 msgid "Owner"
 msgstr "Eigentümer"
 
-#: models.py:102 templates/prescription/prescription_detail.html:112
+#: models.py:116 templates/prescription/prescription_detail.html:102
 msgid "Valid from"
 msgstr "Gültig ab"
 
-#: models.py:103 templates/prescription/prescription_detail.html:118
+#: models.py:117 templates/prescription/prescription_detail.html:106
 msgid "Valid until"
 msgstr "Gültig bis"
 
@@ -96,28 +103,24 @@ msgid "Really delete prescription \"%(object)s\"?"
 msgstr "Verordnung \"%(object)s\" wirklich löschen?"
 
 #: templates/prescription/prescription_confirm_delete.html:16
-#: templates/prescription/prescription_detail.html:133
+#: templates/prescription/prescription_detail.html:120
 msgid "Delete"
 msgstr "Löschen"
 
-#: templates/prescription/prescription_detail.html:45
-msgid "Active ingredient"
-msgstr "Wirkstoff"
-
-#: templates/prescription/prescription_detail.html:49
+#: templates/prescription/prescription_detail.html:43
 msgid "Package size"
 msgstr "Packungsgröße"
 
-#: templates/prescription/prescription_detail.html:50
-#: templates/prescription/prescription_detail.html:68
-#: templates/prescription/prescription_detail.html:77
-#: templates/prescription/prescription_detail.html:86
-#: templates/prescription/prescription_detail.html:95
-#: templates/prescription/prescription_list.html:75
-#: templates/prescription/prescription_list.html:81
-#: templates/prescription/prescription_list.html:87
-#: templates/prescription/prescription_list.html:93
-#: templates/prescription/prescription_list.html:98
+#: templates/prescription/prescription_detail.html:44
+#: templates/prescription/prescription_detail.html:57
+#: templates/prescription/prescription_detail.html:67
+#: templates/prescription/prescription_detail.html:74
+#: templates/prescription/prescription_detail.html:81
+#: templates/prescription/prescription_detail.html:88
+#: templates/prescription/prescription_list.html:71
+#: templates/prescription/prescription_list.html:77
+#: templates/prescription/prescription_list.html:83
+#: templates/prescription/prescription_list.html:89
 #: templates/prescription/prescription_list_print.html:54
 #: templates/prescription/prescription_list_print.html:60
 #: templates/prescription/prescription_list_print.html:66
@@ -125,25 +128,38 @@ msgstr "Packungsgröße"
 msgid "Tabl."
 msgstr "Tabl."
 
-#: templates/prescription/prescription_detail.html:53
+#: templates/prescription/prescription_detail.html:46
 msgid "Dose"
 msgstr "Dosis"
 
-#: templates/prescription/prescription_detail.html:101
-#: templates/prescription/prescription_list.html:58
+#: templates/prescription/prescription_detail.html:50
+msgid "Active ingredient"
+msgstr "Wirkstoff"
+
+#: templates/prescription/prescription_detail.html:53
+msgid "Producer"
+msgstr "Hersteller"
+
+#: templates/prescription/prescription_detail.html:56
+msgid "Stock"
+msgstr "Lager"
+
+#: templates/prescription/prescription_detail.html:94
+#: templates/prescription/prescription_list.html:54
+#: templates/prescription/prescription_list.html:93
 #: templates/prescription/prescription_list_print.html:37
 msgid "Weekdays"
 msgstr "Wochentage"
 
-#: templates/prescription/prescription_detail.html:120
+#: templates/prescription/prescription_detail.html:108
 msgid "unlimited"
 msgstr "unbegrenzt"
 
-#: templates/prescription/prescription_detail.html:138
+#: templates/prescription/prescription_detail.html:125
 msgid "Edit"
 msgstr "Bearbeiten"
 
-#: templates/prescription/prescription_detail.html:141
+#: templates/prescription/prescription_detail.html:128
 msgid "Back"
 msgstr "Zurück"
 
@@ -180,63 +196,61 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: templates/prescription/prescription_list.html:39
+#: templates/prescription/prescription_list.html:36
 #: templates/prescription/prescription_list_print.html:18
 msgid "Home page"
 msgstr "Startseite"
 
-#: templates/prescription/prescription_list.html:42
+#: templates/prescription/prescription_list.html:39
 #: templates/prescription/prescription_list_print.html:21
 msgid "New prescription"
 msgstr "Neue Verordnung"
 
-#: templates/prescription/prescription_list.html:59
-msgid "Stock"
-msgstr ""
-
-#: templates/prescription/prescription_list.html:60
-msgid "enough for"
-msgstr "reicht für"
-
-#: templates/prescription/prescription_list.html:99
-msgid "days"
-msgstr "Tage"
-
-#: templates/prescription/widgets/multi_input.html:9
+#: templates/prescription/widgets/multi_input.html:9 tests.py:157
 msgid "Mo"
 msgstr "Mo"
 
-#: templates/prescription/widgets/multi_input.html:10
+#: templates/prescription/widgets/multi_input.html:10 tests.py:158
 msgid "Tu"
 msgstr "Di"
 
-#: templates/prescription/widgets/multi_input.html:11
+#: templates/prescription/widgets/multi_input.html:11 tests.py:159
 msgid "We"
 msgstr "Mi"
 
-#: templates/prescription/widgets/multi_input.html:12
+#: templates/prescription/widgets/multi_input.html:12 tests.py:160
 msgid "Th"
 msgstr "Do"
 
-#: templates/prescription/widgets/multi_input.html:13
+#: templates/prescription/widgets/multi_input.html:13 tests.py:161
 msgid "Fr"
 msgstr "Fr"
 
-#: templates/prescription/widgets/multi_input.html:14
+#: templates/prescription/widgets/multi_input.html:14 tests.py:162
 msgid "Sa"
 msgstr "Sa"
 
-#: templates/prescription/widgets/multi_input.html:15
+#: templates/prescription/widgets/multi_input.html:15 tests.py:163
 msgid "Su"
 msgstr "So"
 
-#: views.py:28 views.py:40
+#: tests.py:129
+msgid "This field is required."
+msgstr ""
+
+#: views.py:27 views.py:39
 msgid "Prescription saved"
 msgstr "Verordnung gespeichert"
 
-#: views.py:49
+#: views.py:48
 msgid "Prescription deleted"
 msgstr "Verordnung gelöscht"
+
+#~ msgid "enough for"
+#~ msgstr "reicht für"
+
+#~ msgid "days"
+#~ msgstr "Tage"
 
 #~ msgid "Mo,"
 #~ msgstr "Mo,"
