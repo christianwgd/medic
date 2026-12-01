@@ -12,6 +12,8 @@ from django.contrib import messages
 #     RuntimeWarning, r'django\.db\.models\.fields')
 
 BASE_DIR = Path(Path(Path(__file__).resolve()).parent).parent
+PROJECT_APP_PATH = Path(__file__).resolve().parent
+PROJECT_APP = Path(PROJECT_APP_PATH).name
 
 # Settings for tests, override in production with localsettings!
 DEBUG = os.getenv('DEBUG', 'True')
@@ -166,3 +168,25 @@ AXES_COOLOFF_TIME = 1 # lock for 1 hour
 AXES_RESET_ON_SUCCESS = True
 AXES_ENABLE_ACCESS_FAILURE_LOG = True
 AXES_CLIENT_IP_CALLABLE = "medic.utils.get_client_ip"
+
+##################
+# LOCAL SETTINGS #
+##################
+
+# Allow any settings to be defined in local_settings.py which should be
+# ignored in your version control system allowing for settings to be
+# defined per machine.
+
+# Instead of doing "from .local_settings import *", we use exec so that
+# local_settings has full access to everything defined in this module.
+# Also force into sys.modules so it's visible to Django's autoreload.
+
+f = PROJECT_APP_PATH /'localsettings.py'
+if Path.exists(f):
+    import importlib
+    import sys
+    module_name = f'{PROJECT_APP}.localsettings'
+    module = importlib.import_module(module_name)
+    module.__file__ = f
+    sys.modules[module_name] = module
+    exec(f.open('rb').read())  # noqa: S102
