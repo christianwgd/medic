@@ -1,6 +1,6 @@
-coverage==7.16.1
-Faker==40.39.0
-pytest==9.1.1
+coverage==7.18.0
+Faker==40.69.0
+pytest==9.2.0
 pytest-cov==7.1.0
 pytest-django==4.14.0
-ruff==0.16.8
+ruff==0.17.7
