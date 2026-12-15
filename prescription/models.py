@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 from decimal import Decimal
 
 from bitfield import BitField
@@ -15,7 +15,7 @@ User = auth.get_user_model()
 
 def daterange(start_date, end_date):
     for index in range(int((end_date - start_date).days)):
-        yield start_date + datetime.timedelta(index)
+        yield start_date + dt.timedelta(index)
 
 
 class ActivePrescriptionManager(Manager):
@@ -82,7 +82,7 @@ class Prescription(models.Model):
         days = 0
         while amount > 0:
             amount -= Decimal(self.get_dose_per_day(date, user))
-            date += datetime.timedelta(days=1)
+            date += dt.timedelta(days=1)
             days += 1
         return days
 
