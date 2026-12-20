@@ -128,7 +128,6 @@ INSTALLED_APPS = [
     "medic",
     "allauth",
     "allauth.account",
-    "allauth.mfa",
     'allauth.socialaccount',
     'allauth.socialaccount.providers.openid_connect',
     "mail_templated",
@@ -188,6 +187,7 @@ SOCIALACCOUNT_PROVIDERS = {
 SOCIALACCOUNT_EMAIL_AUTHENTICATION = True
 SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
 SOCIALACCOUNT_AUTO_SIGNUP = False
+ACCOUNT_EMAIL_VERIFICATION = 'none'
 
 
 ##################
