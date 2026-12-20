@@ -1,6 +1,6 @@
 {% extends "account/base_entrance.html" %}
 {% load i18n %}
-{% load allauth account %}
+{% load allauth account socialaccount %}
 {% block head_title %}
     {% trans "Sign In" %}
 {% endblock head_title %}
@@ -52,7 +52,25 @@
         {% endelement %}
     {% endif %}
     {% if SOCIALACCOUNT_ENABLED %}
-        {% include "socialaccount/snippets/login.html" with page_layout="entrance" %}
+        {% get_providers as socialaccount_providers %}
+        {% if socialaccount_providers %}
+            {% if not SOCIALACCOUNT_ONLY %}
+                <div class="d-flex align-items-center my-4">
+                    <hr class="flex-grow-1 m-0">
+                    <span class="px-3 text-muted">oder</span>
+                    <hr class="flex-grow-1 m-0">
+                </div>
+            {% endif %}
+            {% for provider in socialaccount_providers %}
+                {% provider_login_url provider process="login" as href %}
+                <form method="post" action="{{ href }}" class="d-grid mb-2">
+                    {% csrf_token %}
+                    {% element button type="submit" tags="prominent,outline,primary" %}
+                    <i class="far fa-sign-in"></i> Mit {{ provider.name }} anmelden
+                    {% endelement %}
+                </form>
+            {% endfor %}
+        {% endif %}
     {% endif %}
     </div>
 </div>

@@ -118,29 +118,31 @@ ROOT_URLCONF = 'medic.urls'
 WSGI_APPLICATION = 'medic.wsgi.application'
 
 INSTALLED_APPS = [
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
-    'django.contrib.sites',
-    'medic',
-    'allauth',
-    'allauth.account',
-    'allauth.mfa',
-    'mail_templated',
-    'adminsortable2',
-    'django_select2',
-    'chartjs',
-    'django_filters',
-    'usrprofile.apps.UsrProfileConfig',
-    'measurement.apps.WerteConfig',
-    'medicament.apps.MedicamentConfig',
-    'prescription.apps.PrescriptionConfig',
-    'order.apps.OrderConfig',
-    'django_bootstrap5',
-    'bootstrap_modal_forms',
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "django.contrib.sites",
+    "medic",
+    "allauth",
+    "allauth.account",
+    "allauth.mfa",
+    'allauth.socialaccount',
+    'allauth.socialaccount.providers.openid_connect',
+    "mail_templated",
+    "adminsortable2",
+    "django_select2",
+    "chartjs",
+    "django_filters",
+    "usrprofile.apps.UsrProfileConfig",
+    "measurement.apps.WerteConfig",
+    "medicament.apps.MedicamentConfig",
+    "prescription.apps.PrescriptionConfig",
+    "order.apps.OrderConfig",
+    "django_bootstrap5",
+    "bootstrap_modal_forms",
 ]
 
 ACCOUNT_ACTIVATION_DAYS = 3
@@ -168,6 +170,31 @@ AXES_COOLOFF_TIME = 1 # lock for 1 hour
 AXES_RESET_ON_SUCCESS = True
 AXES_ENABLE_ACCESS_FAILURE_LOG = True
 AXES_CLIENT_IP_CALLABLE = "medic.utils.get_client_ip"
+
+#################
+# OIDC SETTINGS #
+#################
+SOCIALACCOUNT_PROVIDERS = {
+    "openid_connect": {
+        "APPS": [
+            {
+                "provider_id": "authelia",
+                "name": "Authelia SSO",
+                "client_id": "medic",
+                "secret": "U3pSK8Firql5HqVnS7Avebxzrdh69jlzjcVBYdZYGmJk3Hn9",
+                "settings": {
+                    "server_url": "https://auth.wgdnet.de",
+                    "token_auth_method": "client_secret_basic",
+                },
+            },
+        ],
+    },
+}
+
+SOCIALACCOUNT_EMAIL_AUTHENTICATION = True
+SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
+SOCIALACCOUNT_AUTO_SIGNUP = False
+
 
 ##################
 # LOCAL SETTINGS #

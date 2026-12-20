@@ -81,19 +81,19 @@ $('#modal').on('shown.bs.modal', function() {
                             <i class="far fa-sign-out"></i>
                             {% trans 'Log out' %}
                         </a>
-                        <a class="dropdown-item" href="{% url 'account_set_password' %}">
-                            <i class="far fa-key"></i>
-                            {% trans 'Password change' %}
-                        </a>
+{#                        <a class="dropdown-item" href="{% url 'account_set_password' %}">#}
+{#                            <i class="far fa-key"></i>#}
+{#                            {% trans 'Password change' %}#}
+{#                        </a>#}
                         <a class="dropdown-item" href="{% url 'usrprofile:update' %}">
                             <i class="far fa-cog"></i>
                             {% trans 'Settings' %}
                         </a>
-                        <a class="dropdown-item" href="{% url 'mfa_index' %}">
-                            <!-- user-cog in fa5.0.6 nicht enthalten -->
-                            <i class="far fa-user-lock"></i>
-                            {% trans 'Two factor authentication' %}
-                        </a>
+{#                        <a class="dropdown-item" href="{% url 'mfa_index' %}">#}
+{#                            <!-- user-cog in fa5.0.6 nicht enthalten -->#}
+{#                            <i class="far fa-user-lock"></i>#}
+{#                            {% trans 'Two factor authentication' %}#}
+{#                        </a>#}
                         {% if user.is_superuser %}
                         <div class="dropdown-divider"></div>
                         <a class="dropdown-item" href="{% url 'admin:index' %}">
