@@ -165,12 +165,6 @@ MESSAGE_TAGS = {
     messages.ERROR: 'alert-danger',
 }
 
-# axes
-AXES_COOLOFF_TIME = 1 # lock for 1 hour
-AXES_RESET_ON_SUCCESS = True
-AXES_ENABLE_ACCESS_FAILURE_LOG = True
-AXES_CLIENT_IP_CALLABLE = "medic.utils.get_client_ip"
-
 #################
 # OIDC SETTINGS #
 #################
