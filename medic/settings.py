@@ -154,7 +154,6 @@ BOOTSTRAP5 = {
 
 # All-auth settings
 ACCOUNT_LOGIN_METHODS = {"username"}
-MFA_PASSKEY_LOGIN_ENABLED = True
 
 MESSAGE_TAGS = {
     messages.DEBUG: 'alert-info',
